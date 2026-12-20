@@ -1,0 +1,38 @@
+{
+  "source": "https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2/",
+  "sha256": {
+    "lsmask.nc": "7f5a9e7459a42c29ec5658e1458f71205034de1a01fc30f8225d5905a8fe2078",
+    "sst.wkmean.1981-1989.nc": "09fab28b43270399d2919f01cc49cc681a4f7d24e4959a80d6eac1dbc788eb2b",
+    "sst.wkmean.1990-present.nc": "07cb78dcda836d1322897141fbdd79be1bd20190eeb10ffe6e9596588d2160f8"
+  },
+  "shape": [
+    2138,
+    2611
+  ],
+  "splits": {
+    "train": {
+      "n": 1460,
+      "first": "1982-01-07",
+      "last": "2009-12-27"
+    },
+    "validation": {
+      "n": 157,
+      "first": "2010-01-03",
+      "last": "2012-12-30"
+    },
+    "calibration": {
+      "n": 104,
+      "first": "2013-01-06",
+      "last": "2014-12-28"
+    },
+    "test": {
+      "n": 417,
+      "first": "2015-01-04",
+      "last": "2022-12-25"
+    }
+  },
+  "first": "1982-01-07",
+  "last": "2022-12-25",
+  "date_hash": "39d4b248162bb5c92e12b260dc71afd31f4a5a84599b052dc3f6c04fe3d7a24e",
+  "omitted_overlap": "1989-12-28"
+}

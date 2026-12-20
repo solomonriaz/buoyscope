@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "buoyscope"
+version = "1.0.0"
+description = "Sparse Pacific temperature reconstruction with a neural Gaussian process and sensor placement"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.12,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff>=0.11"]
+train = ["torch>=2.4,<3", "netCDF4>=1.7,<2"]
+map = ["shapely>=2,<3", "pyshp>=2.3,<4"]
+browser = ["playwright>=1.50"]
+
+[project.scripts]
+buoyscope = "buoyscope.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/solomonriaz/buoyscope"
+Demo = "https://solomonriaz.github.io/buoyscope/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["buoyscope"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/basis.bin" = "buoyscope/_data/basis.bin"
+"docs/archive.bin" = "buoyscope/_data/archive.bin"
+"docs/model.json" = "buoyscope/_data/model.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["/buoyscope", "/scripts", "/tests", "/docs", "/results", "/LICENSE", "/NOTICE.md", "/README.md", "/METHOD.md", "/CONTRIBUTING.md", "/PROTOCOL.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

@@ -1,0 +1,7 @@
+docs/model.json linguist-generated=true
+docs/summary.json linguist-generated=true
+docs/land.txt linguist-generated=true
+results/*.json linguist-generated=true
+results/*.svg linguist-generated=true
+*.bin binary
+*.woff2 binary
